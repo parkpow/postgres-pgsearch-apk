@@ -26,8 +26,8 @@ Download `postgres-pgsearch-<arch>.rsa.pub` and `postgres-pgsearch-<version>-r0-
 ```dockerfile
 FROM postgres:18-alpine
 
-ARG PARADEDB_VERSION=0.27.0
-ARG PG_MAJOR=18.6
+ARG PARADEDB_VERSION=0.28.2
+ARG PG_MAJOR=18.7
 
 RUN apk add --no-cache --virtual .fetch-deps curl \
     && ARCH="$(apk --print-arch)" \
@@ -45,22 +45,22 @@ RUN apk add --no-cache --virtual .fetch-deps curl \
 Ensure `shared_preload_libraries = 'pg_search'` is set, then run:
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS pg_search CASCADE;
+CREATE EXTENSION IF NOT EXISTS pg_search;
 ```
 
 ## Local Development
 
-Requires Docker Buildx. Defaults: `PG_MAJOR=18.6`, `PARADEDB_VERSION=0.27.0`.
+Requires Docker Buildx. Defaults: `PG_MAJOR=18.7`, `PARADEDB_VERSION=0.28.2`.
 
 ```sh
-make test   # Build APK, install into pgautoupgrade:18.6-alpine, and run BM25 tests
+make test   # Build APK, install into pgautoupgrade:18.7-alpine, and run BM25 tests
 make build  # Build the scratch package image
 make dist   # Extract release files (.apk, APKINDEX.tar.gz, .rsa.pub, SHA256SUMS) into ./dist/
 make clean  # Remove ./dist/
 ```
 
-Override defaults with `make test PARADEDB_VERSION=0.27.0 PG_MAJOR=18.6`.
+Override defaults with `make test PARADEDB_VERSION=0.28.2 PG_MAJOR=18.7`.
 
 ## Releases
 
-Pushing a `v<version>` tag (for example `v0.27.0`) builds and tests the extension, pushes the package image to GHCR, and publishes the `.apk` assets to GitHub Releases.
+Pushing a `v<version>` tag (for example `v0.28.2`) builds and tests the extension, pushes the package image to GHCR, and publishes the `.apk` assets to GitHub Releases.

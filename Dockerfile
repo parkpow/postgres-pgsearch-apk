@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG PG_MAJOR=18.6
-ARG PARADEDB_VERSION=0.27.0
+ARG PG_MAJOR=18.7
+ARG PARADEDB_VERSION=0.28.2
 
 # Stage 1: Compile ParadeDB pg_search against official PostgreSQL Alpine and package as signed .apk
 FROM postgres:${PG_MAJOR}-alpine AS builder
@@ -55,14 +55,6 @@ RUN PG_MAJOR_NUM="${PG_MAJOR%%.*}" \
         --no-default-features \
         --features "pg${PG_MAJOR_NUM}" \
         --out-dir /usr/src/pkg-stage
-
-# ParadeDB pg_search requires the pgvector ("vector") extension; build latest release from GitHub source
-ARG PGVECTOR_VERSION=0.8.7
-RUN mkdir -p /usr/src/pgvector \
-    && curl -fsSL "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz" \
-        | tar -xz --strip-components=1 -C /usr/src/pgvector \
-    && make -C /usr/src/pgvector OPTFLAGS="" with_llvm=no \
-    && make -C /usr/src/pgvector install DESTDIR=/usr/src/pkg-stage with_llvm=no
 
 RUN ARCH="$(apk --print-arch)" \
     && mkdir -p /root/.abuild \

@@ -1,11 +1,11 @@
 # Maintainer: Plate Recognizer <support@platerecognizer.com>
 # Alpine APKBUILD for ParadeDB pg_search compiled against official PostgreSQL Alpine (/usr/local)
 
-_pg_ver="${PG_MAJOR:-18.6}"
+_pg_ver="${PG_MAJOR:-18.7}"
 _pg_major="${_pg_ver%%.*}"
 
 pkgname="postgres-pgsearch"
-pkgver="${PARADEDB_VERSION:-0.27.0}"
+pkgver="${PARADEDB_VERSION:-0.28.2}"
 pkgrel=0
 pkgdesc="ParadeDB pg_search: BM25 full-text search extension for PostgreSQL ${_pg_ver}"
 url="https://github.com/paradedb/paradedb"
@@ -77,6 +77,4 @@ package() {
 
 	test -f "$pkgdir/usr/local/lib/postgresql/pg_search.so"
 	test -f "$pkgdir/usr/local/share/postgresql/extension/pg_search.control"
-	test -f "$pkgdir/usr/local/lib/postgresql/vector.so"
-	test -f "$pkgdir/usr/local/share/postgresql/extension/vector.control"
 }

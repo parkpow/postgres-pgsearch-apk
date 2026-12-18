@@ -59,7 +59,7 @@ if ! run_as_postgres "pg_ctl -D '$PGDATA_TEST' -l '$PGLOG_TEST' -w -o \"-h '' -k
 fi
 
 EXT_VERSION="$(run_as_postgres "psql -h '$PGRUN_TEST' -U postgres -d postgres -v ON_ERROR_STOP=1 -qAt <<'SQL'
-CREATE EXTENSION pg_search CASCADE;
+CREATE EXTENSION pg_search;
 SELECT extversion FROM pg_extension WHERE extname = 'pg_search';
 SQL
 ")"
